@@ -1,0 +1,69 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}{{ titulo }} — TechBlog{% endblock %}
+{% block crud_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="section-title mb-0">{{ titulo }}</h2>
+  <a href="{% url 'crud_lista_productos' %}" class="btn btn-outline-secondary btn-sm">← Volver</a>
+</div>
+<div class="tech-card p-4">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label text-secondary small">Nombre del producto *</label>
+        {{ form.nombre }}
+        {% if form.nombre.errors %}<div class="text-danger small mt-1">{{ form.nombre.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label text-secondary small">Slug URL *</label>
+        {{ form.slug }}
+        <div class="form-text text-secondary" style="font-size:.7rem">{{ form.slug.help_text }}</div>
+        {% if form.slug.errors %}<div class="text-danger small mt-1">{{ form.slug.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label text-secondary small">Categoría *</label>
+        {{ form.categoria }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label text-secondary small">Marca</label>
+        {{ form.marca }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label text-secondary small">Precio (USD) *</label>
+        {{ form.precio }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label text-secondary small">Estado</label>
+        {{ form.estado }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label text-secondary small">Fecha de lanzamiento</label>
+        {{ form.fecha_lanzamiento }}
+      </div>
+      <div class="col-12">
+        <label class="form-label text-secondary small">Descripción *</label>
+        {{ form.descripcion }}
+      </div>
+      <div class="col-12">
+        <label class="form-label text-secondary small">Especificaciones técnicas</label>
+        {{ form.especificaciones }}
+        <div class="form-text text-secondary" style="font-size:.7rem">{{ form.especificaciones.help_text }}</div>
+      </div>
+      <div class="col-12">
+        <div class="form-check">
+          {{ form.destacado }}
+          <label class="form-check-label text-secondary">Marcar como producto destacado (aparece en inicio)</label>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex gap-3">
+      <button type="submit" class="btn btn-tech px-5">💾 {{ accion }} Producto</button>
+      <a href="{% url 'crud_lista_productos' %}" class="btn btn-outline-secondary">Cancelar</a>
+      {% if objeto %}
+      <a href="{% url 'detalle_producto' objeto.slug %}" target="_blank" class="btn btn-outline-info ms-auto">👁️ Ver en sitio</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

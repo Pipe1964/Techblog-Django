@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}{{ producto.nombre }} — TechBlog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb" style="background:none">
+            <li class="breadcrumb-item"><a href="{% url 'inicio' %}" class="text-info">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'lista_productos' %}" class="text-info">Productos</a></li>
+            <li class="breadcrumb-item active text-secondary">{{ producto.nombre }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <!-- IMAGEN / ÍCONO -->
+        <div class="col-md-4">
+            <div class="tech-card p-4 text-center" style="height:280px; display:flex; align-items:center; justify-content:center;">
+                <div style="font-size:8rem; filter: drop-shadow(0 0 30px rgba(0,212,255,0.4))">
+                    {{ producto.categoria.icono }}
+                </div>
+            </div>
+            {% if user.is_authenticated and not ya_reseno %}
+            <div class="tech-card p-4 mt-4">
+                <h5 class="mb-3">✍️ Escribe tu reseña</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label small text-secondary">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-tech w-100">Enviar reseña</button>
+                </form>
+            </div>
+            {% elif not user.is_authenticated %}
+            <div class="tech-card p-4 mt-4 text-center">
+                <p class="text-secondary">Para dejar una reseña necesitas iniciar sesión.</p>
+                <a href="{% url 'login' %}" class="btn btn-tech">Iniciar sesión</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- DETALLES -->
+        <div class="col-md-8">
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+                <span class="badge badge-{{ producto.estado }}">{{ producto.get_estado_display }}</span>
+                {% if producto.destacado %}
+                <span class="badge bg-warning text-dark">⭐ Destacado</span>
+                {% endif %}
+                <span class="badge bg-secondary">{{ producto.categoria }}</span>
+            </div>
+
+            <h1 class="display-6 fw-bold">{{ producto.nombre }}</h1>
+            <p class="text-secondary mb-1">Marca: <strong class="text-light">{{ producto.marca }}</strong></p>
+            {% if producto.fecha_lanzamiento %}
+            <p class="text-secondary small">Lanzamiento: {{ producto.fecha_lanzamiento|date:"d/m/Y" }}</p>
+            {% endif %}
+
+            <!-- PRECIO Y VALORACIÓN -->
+            <div class="d-flex align-items-center gap-4 my-3">
+                <div class="precio" style="font-size:2rem">${{ producto.precio }}</div>
+                {% if promedio %}
+                <div>
+                    <span class="text-warning">{%  for i in "12345" %}{% if forloop.counter <= promedio|floatformat:"0"|add:"0" %}⭐{% endif %}{% endfor %}</span>
+                    <small class="text-secondary ms-1">{{ promedio|floatformat:1 }} / 5</small>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- DESCRIPCIÓN -->
+            <div class="tech-card p-4 mb-4">
+                <h5 class="mb-3 text-info">📋 Descripción</h5>
+                <p class="text-secondary mb-0">{{ producto.descripcion }}</p>
+            </div>
+
+            <!-- ESPECIFICACIONES -->
+            {% if especificaciones %}
+            <div class="tech-card p-4 mb-4">
+                <h5 class="mb-3 text-info">⚙️ Especificaciones Técnicas</h5>
+                <ul class="list-unstyled mb-0">
+                    {% for spec in especificaciones %}
+                    <li class="py-1 border-bottom border-secondary border-opacity-25">
+                        <i class="fas fa-check-circle text-info me-2"></i>{{ spec }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- RESEÑAS -->
+            <h4 class="section-title mt-4">💬 Reseñas ({{ reviews|length }})</h4>
+            {% if reviews %}
+            {% for r in reviews %}
+            <div class="tech-card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <strong>{{ r.usuario.username }}</strong>
+                        <span class="ms-2 text-warning">{% for i in "12345" %}{% if forloop.counter <= r.puntuacion %}⭐{% endif %}{% endfor %}</span>
+                    </div>
+                    <small class="text-secondary">{{ r.fecha|date:"d/m/Y" }}</small>
+                </div>
+                <p class="fw-semibold mb-1 mt-2">{{ r.titulo }}</p>
+                <p class="text-secondary small mb-0">{{ r.comentario }}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-secondary">Aún no hay reseñas aprobadas para este producto.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- PRODUCTOS RELACIONADOS -->
+    {% if productos_relacionados %}
+    <hr class="border-secondary my-5">
+    <h4 class="section-title">🔗 Productos Relacionados</h4>
+    <div class="row g-3">
+        {% for p in productos_relacionados %}
+        <div class="col-md-3">
+            <div class="tech-card p-3 h-100 text-center">
+                <div style="font-size:2.5rem">{{ p.categoria.icono }}</div>
+                <h6 class="mt-2">{{ p.nombre }}</h6>
+                <div class="precio">${{ p.precio }}</div>
+                <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-tech btn-sm mt-2">Ver →</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

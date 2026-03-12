@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-3 col-lg-2 mb-4">
+      <div class="tech-card p-3 sticky-top" style="top:80px">
+        <div class="text-center mb-3">
+          <div style="font-size:2rem">⚙️</div>
+          <div class="fw-bold text-info small">Panel de Gestión</div>
+        </div>
+        <hr class="border-secondary">
+        <nav class="nav flex-column gap-1">
+          <a href="{% url 'panel_crud' %}" class="nav-link px-3 py-2 rounded {% if request.resolver_match.url_name == 'panel_crud' %}bg-info text-dark fw-bold{% else %}text-secondary{% endif %}">
+            🏠 Dashboard
+          </a>
+          <div class="text-uppercase text-secondary small px-3 mt-2 mb-1" style="font-size:.65rem;letter-spacing:1px">PRODUCTOS</div>
+          <a href="{% url 'crud_lista_productos' %}" class="nav-link px-3 py-2 rounded {% if 'producto' in request.resolver_match.url_name %}bg-dark text-info{% else %}text-secondary{% endif %}">
+            🖥️ Productos
+          </a>
+          <a href="{% url 'crud_lista_categorias' %}" class="nav-link px-3 py-2 rounded {% if 'categoria' in request.resolver_match.url_name %}bg-dark text-info{% else %}text-secondary{% endif %}">
+            📂 Categorías
+          </a>
+          <a href="{% url 'crud_lista_marcas' %}" class="nav-link px-3 py-2 rounded {% if 'marca' in request.resolver_match.url_name %}bg-dark text-info{% else %}text-secondary{% endif %}">
+            🏷️ Marcas
+          </a>
+          <div class="text-uppercase text-secondary small px-3 mt-2 mb-1" style="font-size:.65rem;letter-spacing:1px">CONTENIDO</div>
+          <a href="{% url 'crud_lista_noticias' %}" class="nav-link px-3 py-2 rounded {% if 'noticia' in request.resolver_match.url_name %}bg-dark text-info{% else %}text-secondary{% endif %}">
+            📰 Noticias
+          </a>
+          <hr class="border-secondary">
+          <a href="{% url 'inicio' %}" class="nav-link px-3 py-2 rounded text-secondary">
+            🌐 Ver sitio
+          </a>
+          <a href="/admin/" class="nav-link px-3 py-2 rounded text-secondary">
+            🔧 Admin Django
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- CONTENIDO CRUD -->
+    <div class="col-md-9 col-lg-10">
+      {% block crud_content %}{% endblock %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

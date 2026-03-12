@@ -1,0 +1,33 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}Gestión de Categorías{% endblock %}
+{% block crud_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="section-title mb-0">📂 Gestión de Categorías</h2>
+  <a href="{% url 'crud_crear_categoria' %}" class="btn btn-tech">➕ Nueva Categoría</a>
+</div>
+<div class="row g-3">
+  {% for cat in categorias %}
+  <div class="col-md-4">
+    <div class="tech-card p-4">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <span style="font-size:2rem">{{ cat.icono }}</span>
+        <div>
+          <div class="fw-bold">{{ cat.nombre }}</div>
+          <small class="text-secondary">{{ cat.slug }}</small>
+        </div>
+        <span class="ms-auto badge bg-dark text-info border border-info" style="font-size:.7rem">{{ cat.total }} prod.</span>
+      </div>
+      {% if cat.descripcion %}<p class="text-secondary small mb-3">{{ cat.descripcion|truncatewords:15 }}</p>{% endif %}
+      <div class="d-flex gap-2 mt-auto">
+        <a href="{% url 'crud_editar_categoria' cat.pk %}" class="btn btn-sm btn-outline-warning flex-fill">✏️ Editar</a>
+        <a href="{% url 'crud_eliminar_categoria' cat.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12 text-center py-5 text-secondary">
+    No hay categorías. <a href="{% url 'crud_crear_categoria' %}" class="text-info">Crear la primera →</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

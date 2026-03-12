@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ noticia.titulo }} — TechBlog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb" style="background:none">
+                    <li class="breadcrumb-item"><a href="{% url 'inicio' %}" class="text-info">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'lista_noticias' %}" class="text-info">Noticias</a></li>
+                    <li class="breadcrumb-item active text-secondary">{{ noticia.titulo|truncatewords:5 }}</li>
+                </ol>
+            </nav>
+
+            <small class="text-info">{{ noticia.fecha_pub|date:"d M Y" }}</small>
+            {% if noticia.autor %}
+            <small class="text-secondary ms-3">por <strong>{{ noticia.autor.get_full_name|default:noticia.autor.username }}</strong></small>
+            {% endif %}
+
+            <h1 class="display-6 fw-bold mt-2 mb-4">{{ noticia.titulo }}</h1>
+
+            <div class="tech-card p-4 mb-4">
+                <p class="lead text-info">{{ noticia.resumen }}</p>
+            </div>
+
+            <div class="tech-card p-4">
+                <div class="text-secondary" style="line-height:1.9; white-space:pre-wrap">{{ noticia.contenido }}</div>
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'lista_noticias' %}" class="btn btn-outline-secondary">← Volver a noticias</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

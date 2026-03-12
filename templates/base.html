@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechBlog{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --accent:  #00d4ff;
+            --accent2: #7b2fff;
+            --card-bg: #111827;
+            --text-muted: #8892a4;
+        }
+
+        body {
+            background: var(--primary);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(10,14,39,0.97) !important;
+            border-bottom: 1px solid rgba(0,212,255,0.2);
+            backdrop-filter: blur(12px);
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .nav-link { color: #cbd5e1 !important; transition: color .2s; }
+        .nav-link:hover { color: var(--accent) !important; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1060 50%, #0a0e27 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(123,47,255,0.15), transparent 60%),
+                        radial-gradient(circle at 70% 30%, rgba(0,212,255,0.1), transparent 60%);
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* CARDS */
+        .tech-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+            overflow: hidden;
+        }
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,212,255,0.3);
+            box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+        }
+        .card-img-placeholder {
+            height: 180px;
+            background: linear-gradient(135deg, #1a1060, #0d1f4f);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.5rem;
+        }
+
+        /* BADGES */
+        .badge-disponible   { background: #065f46; color: #6ee7b7; }
+        .badge-agotado      { background: #7f1d1d; color: #fca5a5; }
+        .badge-proximamente { background: #78350f; color: #fcd34d; }
+        .badge-descontinuado{ background: #1f2937; color: #9ca3af; }
+
+        /* SECTIONS */
+        .section-title {
+            font-weight: 700; font-size: 1.8rem;
+            position: relative; padding-bottom: .5rem;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0;
+            width: 50px; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 2px;
+        }
+
+        /* PRECIO */
+        .precio { color: var(--accent); font-size: 1.3rem; font-weight: 700; }
+
+        /* FOOTER */
+        footer {
+            background: #060810;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+        }
+
+        /* FORM CONTROLS */
+        .form-control, .form-select {
+            background: #1e2535 !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: #e2e8f0 !important;
+            border-radius: 8px;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 2px rgba(0,212,255,0.3) !important;
+            border-color: var(--accent) !important;
+        }
+
+        /* BTN */
+        .btn-tech {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff; border: none; border-radius: 8px;
+            font-weight: 600; padding: .5rem 1.4rem;
+            transition: opacity .2s, transform .2s;
+        }
+        .btn-tech:hover { opacity: .85; transform: translateY(-1px); color: #fff; }
+
+        /* ALERT */
+        .messages-container .alert { border-radius: 10px; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'inicio' %}">⚡ TechBlog</a>
+        <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}">🏠 Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'lista_productos' %}">🖥️ Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'lista_noticias' %}">📰 Noticias</a></li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="{% url 'panel_crud' %}">🛠️ Gestión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-secondary" href="/admin/">⚙️ Admin</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            👤 {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'mi_perfil' %}">Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">Cerrar sesión</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="btn btn-tech btn-sm ms-2" href="{% url 'login' %}">Iniciar sesión</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MENSAJES -->
+{% if messages %}
+<div class="container mt-3 messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- CONTENIDO PRINCIPAL -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="mt-5 py-4">
+    <div class="container text-center">
+        <p class="mb-1">
+            <span class="text-light fw-bold">⚡ TechBlog</span> — Tu portal de tecnología
+        </p>
+        <p class="small mb-0">
+            Construido con <strong class="text-success">Django</strong> usando patrón
+            <strong class="text-info">MVT</strong> (Model · View · Template)
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

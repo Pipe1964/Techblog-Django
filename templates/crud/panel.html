@@ -1,0 +1,76 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}Panel de Gestión — TechBlog{% endblock %}
+
+{% block crud_content %}
+<h2 class="section-title">⚙️ Panel de Gestión</h2>
+<p class="text-secondary mb-4">Bienvenido, <strong class="text-light">{{ user.username }}</strong>. Gestiona el contenido del portal desde aquí.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <a href="{% url 'crud_lista_productos' %}" class="text-decoration-none">
+      <div class="tech-card p-4 text-center"><div style="font-size:2rem">🖥️</div>
+      <h3 class="mt-2 mb-0" style="color:var(--accent)">{{ total_productos }}</h3>
+      <small class="text-secondary">Productos</small></div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'crud_lista_categorias' %}" class="text-decoration-none">
+      <div class="tech-card p-4 text-center"><div style="font-size:2rem">📂</div>
+      <h3 class="mt-2 mb-0" style="color:var(--accent)">{{ total_categorias }}</h3>
+      <small class="text-secondary">Categorías</small></div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'crud_lista_marcas' %}" class="text-decoration-none">
+      <div class="tech-card p-4 text-center"><div style="font-size:2rem">🏷️</div>
+      <h3 class="mt-2 mb-0" style="color:var(--accent)">{{ total_marcas }}</h3>
+      <small class="text-secondary">Marcas</small></div>
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="{% url 'crud_lista_noticias' %}" class="text-decoration-none">
+      <div class="tech-card p-4 text-center"><div style="font-size:2rem">📰</div>
+      <h3 class="mt-2 mb-0" style="color:var(--accent)">{{ total_noticias }}</h3>
+      <small class="text-secondary">Noticias</small></div>
+    </a>
+  </div>
+</div>
+
+<div class="tech-card p-4 mb-4">
+  <h5 class="mb-3 text-info">⚡ Acciones rápidas</h5>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'crud_crear_producto' %}" class="btn btn-tech btn-sm">➕ Nuevo Producto</a>
+    <a href="{% url 'crud_crear_categoria' %}" class="btn btn-outline-info btn-sm">➕ Nueva Categoría</a>
+    <a href="{% url 'crud_crear_marca' %}" class="btn btn-outline-info btn-sm">➕ Nueva Marca</a>
+    <a href="{% url 'crud_crear_noticia' %}" class="btn btn-outline-info btn-sm">➕ Nueva Noticia</a>
+  </div>
+</div>
+
+<div class="tech-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 text-info">🕐 Últimos productos</h5>
+    <a href="{% url 'crud_lista_productos' %}" class="btn btn-outline-secondary btn-sm">Ver todos →</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-dark table-hover mb-0" style="border-color:rgba(255,255,255,0.07)">
+      <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {% for p in ultimos %}
+        <tr>
+          <td class="fw-semibold">{{ p.nombre }}</td>
+          <td><small>{{ p.categoria }}</small></td>
+          <td class="text-info">${{ p.precio }}</td>
+          <td><span class="badge badge-{{ p.estado }} small">{{ p.get_estado_display }}</span></td>
+          <td>
+            <a href="{% url 'crud_editar_producto' p.pk %}" class="btn btn-sm btn-outline-warning me-1">✏️</a>
+            <a href="{% url 'crud_eliminar_producto' p.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-secondary py-3">No hay productos aún</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

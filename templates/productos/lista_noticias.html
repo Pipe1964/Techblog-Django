@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Noticias Tech — TechBlog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="section-title">📰 Noticias Tecnológicas</h1>
+    <div class="row g-4">
+        {% for noticia in noticias %}
+        <div class="col-md-6">
+            <div class="tech-card p-4 h-100">
+                <small class="text-info">{{ noticia.fecha_pub|date:"d M Y" }}</small>
+                {% if noticia.autor %}
+                <small class="text-secondary ms-3">por {{ noticia.autor.get_full_name|default:noticia.autor.username }}</small>
+                {% endif %}
+                <h4 class="mt-2 mb-2">{{ noticia.titulo }}</h4>
+                <p class="text-secondary">{{ noticia.resumen }}</p>
+                <a href="{% url 'detalle_noticia' noticia.slug %}" class="btn btn-tech btn-sm">Leer completo →</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div style="font-size:4rem">📰</div>
+            <h4 class="text-secondary mt-3">No hay noticias publicadas aún</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

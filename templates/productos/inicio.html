@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}TechBlog — Tu portal tecnológico{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <p class="text-uppercase text-info small fw-bold letter-spacing mb-2">🚀 Portal Tecnológico</p>
+                <h1>Lo mejor en<br>tecnología está aquí</h1>
+                <p class="lead text-secondary mt-3 mb-4">
+                    Descubre los últimos productos, reviews y noticias del mundo tech.
+                    Todo en un solo lugar.
+                </p>
+                <a href="{% url 'lista_productos' %}" class="btn btn-tech btn-lg me-3">Ver Catálogo →</a>
+                <a href="{% url 'lista_noticias' %}" class="btn btn-outline-secondary btn-lg">📰 Noticias</a>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block">
+                <div style="font-size:9rem; filter: drop-shadow(0 0 40px rgba(0,212,255,0.4))">💻</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORÍAS -->
+{% if categorias %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">Explorar por categoría</h2>
+        <div class="row g-3">
+            {% for cat in categorias %}
+            <div class="col-6 col-md-3">
+                <a href="{% url 'categoria_productos' cat.slug %}" class="text-decoration-none">
+                    <div class="tech-card p-3 text-center h-100">
+                        <div style="font-size:2.5rem">{{ cat.icono }}</div>
+                        <div class="fw-semibold mt-2">{{ cat.nombre }}</div>
+                        <small class="text-secondary">{{ cat.total_productos }} producto{{ cat.total_productos|pluralize }}</small>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- PRODUCTOS DESTACADOS -->
+{% if productos_destacados %}
+<section class="py-5" style="background:rgba(255,255,255,0.02)">
+    <div class="container">
+        <h2 class="section-title">⭐ Productos Destacados</h2>
+        <div class="row g-4">
+            {% for p in productos_destacados %}
+            <div class="col-md-4">
+                <div class="tech-card h-100">
+                    <div class="card-img-placeholder">{{ p.categoria.icono }}</div>
+                    <div class="p-3">
+                        <span class="badge badge-{{ p.estado }} small mb-2">{{ p.get_estado_display }}</span>
+                        <h5 class="mb-1">{{ p.nombre }}</h5>
+                        <small class="text-secondary">{{ p.marca }}</small>
+                        <div class="precio mt-2">${{ p.precio }}</div>
+                        <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-tech btn-sm mt-3 w-100">Ver detalles →</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ÚLTIMOS PRODUCTOS -->
+{% if ultimos_productos %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">🆕 Últimos Productos</h2>
+            <a href="{% url 'lista_productos' %}" class="btn btn-outline-info btn-sm">Ver todos →</a>
+        </div>
+        <div class="row g-3">
+            {% for p in ultimos_productos %}
+            <div class="col-6 col-md-3">
+                <div class="tech-card h-100">
+                    <div class="card-img-placeholder" style="height:130px;font-size:2.5rem">{{ p.categoria.icono }}</div>
+                    <div class="p-3">
+                        <h6 class="mb-1">{{ p.nombre }}</h6>
+                        <small class="text-secondary d-block">{{ p.marca }}</small>
+                        <div class="precio mt-1" style="font-size:1rem">${{ p.precio }}</div>
+                        <a href="{% url 'detalle_producto' p.slug %}" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- NOTICIAS -->
+{% if noticias %}
+<section class="py-5" style="background:rgba(255,255,255,0.02)">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">📰 Últimas Noticias</h2>
+            <a href="{% url 'lista_noticias' %}" class="btn btn-outline-info btn-sm">Ver todas →</a>
+        </div>
+        <div class="row g-4">
+            {% for noticia in noticias %}
+            <div class="col-md-4">
+                <div class="tech-card p-4 h-100">
+                    <small class="text-info">{{ noticia.fecha_pub|date:"d M Y" }}</small>
+                    <h5 class="mt-2 mb-2">{{ noticia.titulo }}</h5>
+                    <p class="text-secondary small">{{ noticia.resumen|truncatewords:25 }}</p>
+                    <a href="{% url 'detalle_noticia' noticia.slug %}" class="btn btn-tech btn-sm">Leer más →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- STATS RÁPIDO -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="tech-card p-4">
+                    <div style="font-size:2.5rem">🖥️</div>
+                    <h3 class="text-info mt-2">{{ ultimos_productos|length }}+</h3>
+                    <p class="text-secondary mb-0">Productos disponibles</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tech-card p-4">
+                    <div style="font-size:2.5rem">📦</div>
+                    <h3 class="text-info mt-2">{{ categorias|length }}</h3>
+                    <p class="text-secondary mb-0">Categorías</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tech-card p-4">
+                    <div style="font-size:2.5rem">⭐</div>
+                    <h3 class="text-info mt-2">100%</h3>
+                    <p class="text-secondary mb-0">Reseñas verificadas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ categoria.nombre }} — TechBlog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <div style="font-size:5rem">{{ categoria.icono }}</div>
+        <h1 class="display-6 fw-bold mt-2">{{ categoria.nombre }}</h1>
+        {% if categoria.descripcion %}
+        <p class="text-secondary">{{ categoria.descripcion }}</p>
+        {% endif %}
+    </div>
+
+    <div class="row g-4">
+        {% for p in productos %}
+        <div class="col-md-4 col-lg-3">
+            <div class="tech-card h-100">
+                <div class="card-img-placeholder" style="height:140px;font-size:3rem">{{ categoria.icono }}</div>
+                <div class="p-3">
+                    <span class="badge badge-{{ p.estado }} small mb-2">{{ p.get_estado_display }}</span>
+                    <h6>{{ p.nombre }}</h6>
+                    <small class="text-secondary">{{ p.marca }}</small>
+                    <div class="precio mt-2">${{ p.precio }}</div>
+                    <a href="{% url 'detalle_producto' p.slug %}" class="btn btn-tech btn-sm mt-3 w-100">Ver →</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <h4 class="text-secondary">No hay productos en esta categoría</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

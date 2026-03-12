@@ -1,0 +1,37 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block crud_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="section-title mb-0">{{ titulo }}</h2>
+  <a href="{% url 'crud_lista_marcas' %}" class="btn btn-outline-secondary btn-sm">← Volver</a>
+</div>
+<div class="tech-card p-4" style="max-width:600px">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label text-secondary small">Nombre *</label>
+        {{ form.nombre }}
+        {% if form.nombre.errors %}<div class="text-danger small">{{ form.nombre.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label text-secondary small">País de origen</label>
+        {{ form.pais_origen }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label text-secondary small">Sitio web</label>
+        {{ form.sitio_web }}
+      </div>
+      <div class="col-12">
+        <label class="form-label text-secondary small">Descripción</label>
+        {{ form.descripcion }}
+      </div>
+    </div>
+    <hr class="border-secondary my-3">
+    <div class="d-flex gap-3">
+      <button type="submit" class="btn btn-tech">💾 {{ accion }} Marca</button>
+      <a href="{% url 'crud_lista_marcas' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}Gestión de Marcas{% endblock %}
+{% block crud_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="section-title mb-0">🏷️ Gestión de Marcas</h2>
+  <a href="{% url 'crud_crear_marca' %}" class="btn btn-tech">➕ Nueva Marca</a>
+</div>
+<div class="tech-card">
+  <div class="table-responsive">
+    <table class="table table-dark table-hover mb-0">
+      <thead><tr><th>#</th><th>Marca</th><th>País</th><th>Sitio web</th><th>Productos</th><th>Acciones</th></tr></thead>
+      <tbody>
+        {% for m in marcas %}
+        <tr>
+          <td class="text-secondary small">{{ m.pk }}</td>
+          <td class="fw-semibold">{{ m.nombre }}</td>
+          <td class="text-secondary">{{ m.pais_origen }}</td>
+          <td>{% if m.sitio_web %}<a href="{{ m.sitio_web }}" target="_blank" class="text-info small">🔗 Visitar</a>{% else %}—{% endif %}</td>
+          <td><span class="badge bg-dark text-info border border-secondary">{{ m.total }}</span></td>
+          <td>
+            <a href="{% url 'crud_editar_marca' m.pk %}" class="btn btn-sm btn-outline-warning me-1">✏️</a>
+            <a href="{% url 'crud_eliminar_marca' m.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-secondary py-4">No hay marcas. <a href="{% url 'crud_crear_marca' %}" class="text-info">Crear la primera →</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

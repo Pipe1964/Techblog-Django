@@ -1,0 +1,47 @@
+{% extends 'crud/base_crud.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block crud_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="section-title mb-0">{{ titulo }}</h2>
+  <a href="{% url 'crud_lista_noticias' %}" class="btn btn-outline-secondary btn-sm">← Volver</a>
+</div>
+<div class="tech-card p-4">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-9">
+        <label class="form-label text-secondary small">Título *</label>
+        {{ form.titulo }}
+        {% if form.titulo.errors %}<div class="text-danger small">{{ form.titulo.errors.0 }}</div>{% endif %}
+      </div>
+      <div class="col-md-3">
+        <label class="form-label text-secondary small">Slug URL *</label>
+        {{ form.slug }}
+      </div>
+      <div class="col-12">
+        <label class="form-label text-secondary small">Resumen (máx 500 caracteres) *</label>
+        {{ form.resumen }}
+      </div>
+      <div class="col-12">
+        <label class="form-label text-secondary small">Contenido *</label>
+        {{ form.contenido }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label text-secondary small">Fecha de publicación</label>
+        {{ form.fecha_pub }}
+      </div>
+      <div class="col-md-6 d-flex align-items-end">
+        <div class="form-check mb-2">
+          {{ form.publicada }}
+          <label class="form-check-label text-secondary ms-2">Publicar ahora</label>
+        </div>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex gap-3">
+      <button type="submit" class="btn btn-tech px-5">💾 {{ accion }} Noticia</button>
+      <a href="{% url 'crud_lista_noticias' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil — TechBlog{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="section-title">👤 Mi Perfil</h1>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="tech-card p-4 text-center">
+                <div style="font-size:5rem">👤</div>
+                <h3 class="mt-3">{{ user.username }}</h3>
+                <p class="text-secondary mb-1">{{ user.email }}</p>
+                <p class="text-secondary small">
+                    Miembro desde {{ user.date_joined|date:"M Y" }}
+                </p>
+                {% if user.is_staff %}
+                <span class="badge bg-warning text-dark">⚙️ Administrador</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h4 class="section-title">📝 Mis Reseñas ({{ mis_reviews|length }})</h4>
+            {% for r in mis_reviews %}
+            <div class="tech-card p-3 mb-3">
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'detalle_producto' r.producto.slug %}" class="text-info fw-semibold">
+                        {{ r.producto.nombre }}
+                    </a>
+                    <span class="text-warning">{% for i in "12345" %}{% if forloop.counter <= r.puntuacion %}⭐{% endif %}{% endfor %}</span>
+                </div>
+                <p class="fw-semibold mb-1 mt-2">{{ r.titulo }}</p>
+                <p class="text-secondary small mb-1">{{ r.comentario }}</p>
+                <small class="text-secondary">
+                    {{ r.fecha|date:"d/m/Y" }} ·
+                    {% if r.aprobada %}
+                    <span class="text-success">✅ Aprobada</span>
+                    {% else %}
+                    <span class="text-warning">⏳ Pendiente de aprobación</span>
+                    {% endif %}
+                </small>
+            </div>
+            {% empty %}
+            <div class="tech-card p-4 text-center text-secondary">
+                <div style="font-size:3rem">📝</div>
+                <p class="mt-2">Aún no has escrito reseñas.<br>
+                <a href="{% url 'lista_productos' %}" class="text-info">Explorar productos →</a></p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
